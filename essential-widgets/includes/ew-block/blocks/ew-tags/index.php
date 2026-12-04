@@ -142,8 +142,10 @@ if ( ! function_exists( 'ew_tags_render_shortcode' ) ) :
 		$instance['name__like']                 = $atts['name__like'];
 		$instance['single_text']                = $atts['single_text'];
 		$instance['multiple_text']              = $atts['multiple_text'];
-		$instance['topic_count_text_callback']  = $atts['topic_count_text_callback'];
-		$instance['topic_count_scale_callback'] = $atts['topic_count_scale_callback'];
+		// Allowlist the callbacks: core passes these to call_user_func(), so an arbitrary
+		// function name here (e.g. wp_set_auth_cookie) would be a privilege-escalation sink.
+		$instance['topic_count_text_callback']  = ew_sanitize_widget_callback( isset( $atts['topic_count_text_callback'] ) ? $atts['topic_count_text_callback'] : '', '' );
+		$instance['topic_count_scale_callback'] = ew_sanitize_widget_callback( isset( $atts['topic_count_scale_callback'] ) ? $atts['topic_count_scale_callback'] : '', 'default_topic_count_scale' );
 		$instance['is_block']                   = $atts['is_block'];
 
 		$ew_tags = new EW_Tags();

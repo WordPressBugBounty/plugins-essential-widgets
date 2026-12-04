@@ -265,8 +265,8 @@ if ( ! class_exists( 'EW_Menus' ) ) :
 			$instance['link_before'] = current_user_can( 'unfiltered_html' ) ? $new_instance['link_before'] : wp_kses_post( $new_instance['link_before'] );
 			$instance['link_after']  = current_user_can( 'unfiltered_html' ) ? $new_instance['link_after'] : wp_kses_post( $new_instance['link_after'] );
 
-			// Function name.
-			$instance['fallback_cb'] = empty( $new_instance['fallback_cb'] ) || function_exists( $new_instance['fallback_cb'] ) ? $new_instance['fallback_cb'] : 'wp_page_menu';
+			// Function name — allowlist, not function_exists() (core hands fallback_cb to call_user_func()).
+			$instance['fallback_cb'] = ew_sanitize_widget_callback( $new_instance['fallback_cb'], 'wp_page_menu' );
 
 			// Return sanitized options.
 			return $instance;

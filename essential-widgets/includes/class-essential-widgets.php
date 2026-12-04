@@ -108,6 +108,11 @@ class Essential_Widgets {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-essential-widgets-loader.php';
 
 		/**
+		 * Shared allowlist for callback attributes passed to core tag-cloud / nav-menu functions.
+		 */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/ew-callback-allowlist.php';
+
+		/**
 		 * The class responsible for defining internationalization functionality
 		 * of the plugin.
 		 */

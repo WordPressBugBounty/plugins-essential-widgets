@@ -4,8 +4,8 @@ Donate link: https://catchplugins.com/plugins/essential-widgets-pro/
 Tags: widgets, pages, posts, tags, categories
 Requires at least: 5.9
 Requires PHP: 7.4
-Tested up to: 7.0
-Stable tag: 3.2.1
+Tested up to: 7.2
+Stable tag: 3.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,10 @@ Not so easy way (via FTP) :
 7. Tags
 
 == Changelog ==
+
+= 3.2.2 (Released: December 03, 2026) =
+* Security: Hardened the Tags and Navigation Menu blocks and widgets so they only accept their known count/fallback callbacks, closing a privilege escalation reported by Wordfence
+* Compatibility check up to WordPress 7.2
 
 = 3.2.1 (Released: June 18, 2026) =
 * Bug Fixed: prefix issue in get_meta_keys function

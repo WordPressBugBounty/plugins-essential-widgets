@@ -91,7 +91,8 @@ if ( ! function_exists( 'ew_menu_render_shortcode' ) ) :
 		$instance['after']           = isset( $atts['after'] ) ? wp_kses_post( $atts['after'] ) : '';
 		$instance['link_before']     = isset( $atts['link_before'] ) ? wp_kses_post( $atts['link_before'] ) : '';
 		$instance['link_after']      = isset( $atts['link_after'] ) ? wp_kses_post( $atts['link_after'] ) : '';
-		$instance['fallback_cb']     = isset( $atts['fallback_cb'] ) && function_exists( $atts['fallback_cb'] ) ? $atts['fallback_cb'] : 'wp_page_menu';
+		// Allowlist, not function_exists(): core hands fallback_cb to call_user_func().
+		$instance['fallback_cb']     = ew_sanitize_widget_callback( isset( $atts['fallback_cb'] ) ? $atts['fallback_cb'] : '', 'wp_page_menu' );
 		$instance['is_block']        = !empty( $atts['is_block'] ) ? (bool) $atts['is_block'] : true;
 
 		$ew_menu = new EW_Menus();
