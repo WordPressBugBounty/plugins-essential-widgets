@@ -5,7 +5,7 @@ Tags: widgets, pages, posts, tags, categories
 Requires at least: 5.9
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 3.2.2
+Stable tag: 3.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,9 @@ Not so easy way (via FTP) :
 7. Tags
 
 == Changelog ==
+
+= 3.2.3 (Released: December 30, 2026) =
+* Updated deprecated jQuery code for jQuery 4 compatibility.
 
 = 3.2.2 (Released: December 03, 2026) =
 * Security: Hardened the Tags and Navigation Menu blocks and widgets so they only accept their known count/fallback callbacks, closing a privilege escalation reported by Wordfence
